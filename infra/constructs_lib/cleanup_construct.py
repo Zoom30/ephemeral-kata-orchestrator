@@ -10,18 +10,19 @@ aws_logs as logs
 
 from constructs import Construct
 
+from infra.types.infra_types import CleanupProps
 from infra.utilities.utils import build_lambda_code
 
 
 class CleanupConstruct(Construct):
-    def __init__(self, scope: "Construct", construct_id: str, **kwargs):
+    def __init__(self, scope: "Construct", construct_id: str, props: CleanupProps):
         super().__init__(scope, construct_id)
 
 
         self._lambda_code = build_lambda_code()
 
         wait = sfn.Wait(
-            self, "WaitDuration", time=sfn.WaitTime.duration(Duration.hours(4))
+            self, "WaitDuration", time=sfn.WaitTime.duration(Duration.minutes(2))
         )
 
         cleanup_lambda = self.make_function(
@@ -47,7 +48,7 @@ class CleanupConstruct(Construct):
                 source=["aws.cloudformation"],
                 detail_type=["CloudFormation Stack Status Change"],
                 detail={
-                    "stack-id": [kwargs['stack_id']],
+                    "stack-id": [props.stack_id],
                     "status-details": {
                         "status": ["CREATE_COMPLETE", "UPDATE_COMPLETE"]
                     },
@@ -57,7 +58,7 @@ class CleanupConstruct(Construct):
         cf_listen_rule.add_target(targets.SfnStateMachine(timer))
         cleanup_lambda.add_to_role_policy(
             iam.PolicyStatement(
-                actions=["cloudformation:DeleteStack"], resources=[kwargs['stack_id']]
+                actions=["cloudformation:DeleteStack"], resources=[props.stack_id]
             )
         )
 

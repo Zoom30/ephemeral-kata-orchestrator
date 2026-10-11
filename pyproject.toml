@@ -5,6 +5,7 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
     "boto3>=1.43.110",
     "loguru",
+    "pydantic>=2.14.0",
 ]
 
 [dependency-groups]

@@ -5,7 +5,7 @@ from infra.infra_stack import InfraStack
 
 
 # example tests. To run these tests, uncomment this file along with the example
-# resource in infra/kata_stack.py
+# resource in infra/private_serverless_api.py
 def test_sqs_queue_created():
     app = core.App()
     stack = InfraStack(app, "infra")

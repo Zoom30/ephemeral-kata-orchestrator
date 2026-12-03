@@ -1,11 +1,13 @@
 from aws_cdk import (
-    aws_stepfunctions_tasks as tasks, Duration,
+    aws_stepfunctions_tasks as tasks,
+    Duration,
     aws_events_targets as targets,
     aws_events as events,
     aws_iam as iam,
-    aws_stepfunctions as sfn, RemovalPolicy,
-aws_lambda as _lambda,
-aws_logs as logs
+    aws_stepfunctions as sfn,
+    RemovalPolicy,
+    aws_lambda as _lambda,
+    aws_logs as logs,
 )
 
 from constructs import Construct
@@ -17,7 +19,6 @@ from infra.utilities.utils import build_lambda_code
 class CleanupConstruct(Construct):
     def __init__(self, scope: "Construct", construct_id: str, props: CleanupProps):
         super().__init__(scope, construct_id)
-
 
         self._lambda_code = build_lambda_code()
 
@@ -63,12 +64,12 @@ class CleanupConstruct(Construct):
         )
 
     def make_function(
-            self,
-            function_id: str,
-            *,
-            handler: str,
-            environment: dict[str, str] | None = None,
-            timeout: Duration | None = None,
+        self,
+        function_id: str,
+        *,
+        handler: str,
+        environment: dict[str, str] | None = None,
+        timeout: Duration | None = None,
     ) -> _lambda.Function:
         return _lambda.Function(
             self,
